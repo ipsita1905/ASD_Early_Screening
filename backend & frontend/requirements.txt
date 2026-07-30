@@ -1,0 +1,12 @@
+streamlit
+tensorflow
+opencv-python
+mediapipe
+numpy
+pandas
+matplotlib
+scikit-learn
+Pillow
+reportlab
+joblib
+streamlit
