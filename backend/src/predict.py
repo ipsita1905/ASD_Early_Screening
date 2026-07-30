@@ -4,7 +4,7 @@ import numpy as np
 
 # from profiling.tracing import label
 from src.feature_extraction import FeatureExtractor
-from src.config import DATASET_DIR, RF_MODEL
+from src.config import RF_MODEL
 
 # Load Feature Extractor
 extractor = FeatureExtractor()

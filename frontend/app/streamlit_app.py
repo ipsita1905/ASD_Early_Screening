@@ -6,8 +6,17 @@ import sys
 from PIL import Image
 from datetime import datetime
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(BASE_DIR)
+PROJECT_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.abspath(__file__)
+        )
+    )
+)
+
+BACKEND_DIR = os.path.join(PROJECT_DIR, "backend")
+
+sys.path.insert(0, BACKEND_DIR)
 
 from src.predict import predict_image
 from report import generate_report

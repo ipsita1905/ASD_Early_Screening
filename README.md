@@ -1,60 +1,101 @@
-# ASD Early Screening
+# 🧠 ASD Early Screening System
 
-ASD Early Screening is an AI-assisted web application designed to support early screening for autism spectrum disorder (ASD) using a facial image. The system combines image preprocessing, feature extraction, machine learning prediction, and PDF report generation in a simple Streamlit interface.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange)](https://www.tensorflow.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-red)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-## Project Overview
+A professional AI-assisted web application for the early screening of Autism Spectrum Disorder (ASD) using facial image analysis. This project is designed as a decision-support tool and is not intended to serve as a medical diagnostic system.
 
-This project provides a lightweight end-to-end workflow for:
-- uploading an image through a web interface
-- preprocessing the image for model input
-- extracting features using a trained deep learning model
-- predicting whether the sample is likely to be autistic or non-autistic
-- generating a downloadable PDF report
+## 🌟 Project Overview
 
-## Features
+The ASD Early Screening System provides an end-to-end machine learning pipeline that allows users to:
 
-- User-friendly Streamlit interface
-- Image upload and preview
-- AI-based prediction with confidence score
-- PDF report generation for each prediction
-- Simple project structure for training, inference, and reporting
+- Upload a facial image through a user-friendly Streamlit interface
+- Preprocess the image for model input
+- Extract deep features using a pretrained EfficientNetB0-based model
+- Classify the image using a trained Random Forest classifier
+- View the predicted class, confidence score, and screening recommendation
+- Download a PDF screening report for documentation and review
 
-## Tech Stack
+This project is well-suited for academic demonstrations, internships, and final-year machine learning projects due to its clear workflow, deployment-ready interface, and practical real-world relevance.
 
-- Python 3.10+
-- Streamlit
-- TensorFlow / Keras
-- OpenCV
-- MediaPipe
-- NumPy, Pandas, scikit-learn
-- ReportLab
-- Pillow
+## ✨ Features
 
-## Project Structure
+- 🖼️ Image upload support for JPG, JPEG, and PNG files
+- ⚡ Automated image preprocessing and feature extraction
+- 🤖 Machine learning-based prediction for autistic vs non-autistic classification
+- 📊 Confidence score display for transparency
+- 📄 PDF report generation with prediction details and disclaimer
+- 🌐 Simple and intuitive web interface using Streamlit
+- 📦 Modular backend architecture for easy extension and experimentation
 
-```text
-backend & frontend/
-├── app/
-│   ├── report.py
-│   └── streamlit_app.py
-├── datasets/
-├── models/
-├── outputs/
-│   └── reports/
-├── src/
-│   ├── config.py
-│   ├── feature_extraction.py
-│   └── predict.py
-├── requirements.txt
-└── README.md
+## 🔄 System Workflow
+
+The system follows a simple and effective workflow from image input to prediction and reporting:
+
+```mermaid
+flowchart TD
+    A[👤 User uploads facial image] --> B[🧼 Image preprocessing]
+    B --> C[🧠 Feature extraction using EfficientNetB0]
+    C --> D[🌲 Random Forest classification]
+    D --> E[📊 Display prediction and confidence]
+    E --> F[📄 Generate PDF screening report]
 ```
 
-## Installation
+## 🧠 Model Architecture
 
-1. Open the project folder:
+The prediction pipeline uses a hybrid approach:
+
+1. A pretrained EfficientNetB0 feature extractor is used to obtain high-level image embeddings.
+2. These embeddings are passed into a trained Random Forest classifier.
+3. The classifier predicts one of two classes:
+   - Autistic
+   - Non-Autistic
+
+This design combines the strengths of deep feature extraction with classical machine learning for robust prediction.
+
+## 🔬 Prediction Pipeline
+
+```mermaid
+flowchart LR
+    A[Input Image] --> B[Resize and normalize]
+    B --> C[EfficientNetB0 Feature Extraction]
+    C --> D[Flatten feature vector]
+    D --> E[Random Forest Classifier]
+    E --> F[Predicted Label + Confidence]
+```
+
+## 🛠️ Technologies Used
+
+- Python
+- TensorFlow / Keras
+- EfficientNetB0
+- Scikit-learn
+- Random Forest
+- OpenCV
+- NumPy
+- Streamlit
+- ReportLab
+- Pillow
+- Joblib
+
+## 📚 Dataset
+
+The project uses the Autism Spectrum Disorder Multi-Modal Dataset (Image Dataset), containing binary classes:
+
+- Autistic
+- Non-Autistic
+
+The model is trained to learn visual patterns from these labeled images for screening purposes.
+
+## ⚙️ Installation
+
+1. Clone the repository:
 
 ```bash
-cd "backend & frontend"
+git clone https://github.com/your-username/ASD-Early-Screening.git
+cd ASD-Early-Screening
 ```
 
 2. Create and activate a virtual environment:
@@ -64,57 +105,82 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. Install the dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
-## Running the Application
-Start the Streamlit app with:
+## ▶️ Running the Application
+
+Start the Streamlit app from the project root:
 
 ```bash
-streamlit run app/streamlit_app.py
+streamlit run frontend/app/streamlit_app.py
 ```
 
-Then open the local URL shown in the terminal.
+Then open the local URL displayed in the terminal in your browser.
 
-## Model Setup
+## 📦 Output
 
-The application expects trained model files to be available in the models folder. Make sure the required files are placed there before running inference.
+The application provides:
 
-Typical files include:
-- feature_model.keras
-- random_forest.pkl
+- A predicted label: Autistic or Non-Autistic
+- A confidence score in percentage
+- A downloadable PDF screening report containing:
+  - prediction
+  - confidence score
+  - recommendation
+  - disclaimer
 
-If your model names differ, update the paths in src/config.py accordingly.
+## 🗂️ Project Structure
 
-## How the Pipeline Works
+```text
+ASD-Early-Screening/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config.py
+│   │   ├── feature_extraction.py
+│   │   ├── predict.py
+│   │   └── __init__.py
+│   ├── models/
+│   ├── datasets/
+│   ├── outputs/
+│   ├── requirements.txt
+│   └── .venv/
+│
+├── frontend/
+│   └── app/
+│       ├── streamlit_app.py
+│       └── report.py
+│
+├── README.md
+└── .gitignore
+```
 
-1. The user uploads an image in the Streamlit app.
-2. The image is saved temporarily and passed to the prediction pipeline.
-3. The feature extractor preprocesses the image and extracts a feature vector.
-4. The classifier predicts the label and confidence score.
-5. A PDF report is generated and made available for download.
+## 🚀 Future Improvements
 
-## Output
+Potential enhancements for the next version include:
 
-When a prediction is completed, the app displays:
-- the predicted label
-- the confidence percentage
-- a PDF report saved under outputs/reports
+- 🔍 Explainable AI for better transparency of predictions
+- 🧪 Improved model performance with larger and more diverse datasets
+- 📱 Mobile-friendly deployment or web app optimization
+- 🧬 Multi-modal screening using text, audio, or behavioral data
+- ☁️ Cloud deployment with Docker and scalable hosting
 
-## Notes and Limitations
+## ⚠️ Disclaimer
 
-- This project is an AI-assisted screening tool and is not a medical diagnosis system.
-- Prediction quality depends on the quality and diversity of the training data.
-- For production or clinical use, the model should be trained, validated, and reviewed carefully by domain experts.
+This application is an AI-assisted screening tool only. It is not intended to replace professional medical advice, diagnosis, or treatment. Any prediction should be reviewed by a qualified healthcare professional.
 
-## Contribution
+## 📄 License
 
-If you want to improve the project, you can:
-- improve the model accuracy
-- enhance the UI and user experience
-- add better report formatting or additional analytics
+This project is licensed under the MIT License.
 
-For any major changes, it is recommended to discuss the idea first before implementing it.
+## 👨‍💻 Author
+
+Developed by Your Name
+
+---
+
+If you want, I can also help you add a professional “How It Works” section with screenshots, a demo GIF, or a deployment section for GitHub Pages / Render / Streamlit Cloud.
